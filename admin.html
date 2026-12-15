@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &amp; Order History — Social Shop BD</title>
+  <link rel="icon" type="image/png" href="assets/tiktok-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050609;
+      --bg-card: rgba(11, 13, 20, 0.9);
+      --border: rgba(255, 255, 255, 0.11);
+      --pink: #FE2C55;
+      --cyan: #25F4EE;
+      --purple: #A855F7;
+      --gold: #F5B700;
+      --text: #F8FAFC;
+      --muted: #A99EC3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #160c2e 0%, var(--bg-deep) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .coin-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #06B6D4, #F43F5E, #06B6D4);
+      display: grid;
+      place-items: center;
+    }
+    .coin-dot-inner { width: 100%; height: 100%; border-radius: 50%; background: #000; padding: 15%; display: grid; place-items: center; }
+    .coin-dot-inner img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; }
+    .brand span { font-size: 0.72rem; color: var(--cyan); font-family: 'JetBrains Mono', monospace; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn-pink { background: linear-gradient(135deg, var(--pink), var(--purple)); border: none; }
+
+    .lock-card {
+      max-width: 400px;
+      margin: 70px auto;
+      padding: 28px 22px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      text-align: center;
+    }
+    .lock-card h2 { font-family: 'Space Grotesk', sans-serif; margin-bottom: 8px; }
+    .lock-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    .lock-card code { color: var(--gold); font-family: 'JetBrains Mono', monospace; background: rgba(245, 183, 0, 0.12); padding: 2px 7px; border-radius: 6px; }
+    .lock-card input { width: 100%; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #fff; font-family: 'JetBrains Mono', monospace; margin-bottom: 12px; outline: none; text-align: center; }
+    .lock-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi-card { padding: 16px 18px; border-radius: 18px; background: var(--bg-card); border: 1px solid var(--border); }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+    .kpi-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.55rem; font-weight: 700; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .search-box { flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); color: #fff; outline: none; }
+    .filter-select { padding: 10px 14px; border-radius: 12px; background: #0B0D14; border: 1px solid var(--border); color: #fff; outline: none; }
+
+    .table-wrap { border-radius: 20px; background: var(--bg-card); border: 1px solid var(--border); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.85rem; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); background: rgba(255, 255, 255, 0.03); }
+    .user-cell { display: flex; align-items: center; gap: 10px; }
+    .user-cell img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--cyan); background: #140B24; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .badge-bKash { background: rgba(226, 19, 110, 0.22); color: #ff69ab; }
+    .badge-Nagad { background: rgba(246, 146, 30, 0.22); color: #ffb357; }
+    .badge-Rocket { background: rgba(140, 52, 148, 0.28); color: #e28ce9; }
+    .status-select { padding: 5px 9px; border-radius: 8px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; font-weight: 700; font-size: 0.75rem; outline: none; cursor: pointer; }
+    .btn-del { padding: 5px 9px; border-radius: 8px; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.35); color: #fda4af; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="coin-dot">
+          <div class="coin-dot-inner">
+            <img src="assets/tiktok-logo.png" alt="Social Shop BD" />
+          </div>
+        </div>
+        <div>
+          <h1>Social Shop BD &mdash; Orders Console</h1>
+          <span>BROWSER LOCALSTORAGE LEDGER (STATIC VERCEL)</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="refresh-btn" class="btn">Refresh</button>
+        <a href="index.html" class="btn btn-pink">&larr; Storefront</a>
+      </div>
+    </header>
+
+    <section id="lock-screen" class="lock-card">
+      <h2>Admin Access</h2>
+      <p>Enter passcode (default: <code>ssb2026</code>) or click Quick Access to view browser order history.</p>
+      <input id="admin-pass-input" type="password" placeholder="Enter admin passcode" />
+      <div id="lock-error" style="color:#ff7b98; font-size:0.8rem; margin-bottom:10px;" class="hidden">Incorrect passcode.</div>
+      <div class="lock-actions">
+        <button type="button" id="unlock-btn" class="btn btn-pink">Unlock</button>
+        <button type="button" id="quick-access-btn" class="btn">Quick Access</button>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Orders</div>
+          <div id="kpi-orders" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Revenue (BDT)</div>
+          <div id="kpi-revenue" class="kpi-value" style="color:#FFE066;">৳ 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Coins Queued</div>
+          <div id="kpi-coins" class="kpi-value" style="color:#25F4EE;">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Gateway Split</div>
+          <div id="kpi-methods" class="kpi-value" style="font-size:0.98rem; padding-top:6px;">—</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="filter-search" class="search-box" type="text" placeholder="Search by Order ID, @username, TrxID, or Sender number..." />
+        <select id="filter-method" class="filter-select">
+          <option value="">All Gateways</option>
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+        </select>
+        <button type="button" id="clear-all-btn" class="btn" style="border-color:rgba(244,63,94,0.45);color:#fda4af;">Clear All</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>TikTok Account</th>
+              <th>Package</th>
+              <th>Price</th>
+              <th>Payment</th>
+              <th>Sender &amp; TrxID</th>
+              <th>Status</th>
+              <th>Channel / Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state hidden">No orders saved in browser localStorage yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'ssb_orders_v1';
+      const lockScreen = document.getElementById('lock-screen');
+      const dashboard = document.getElementById('dashboard');
+      const passInput = document.getElementById('admin-pass-input');
+      const lockError = document.getElementById('lock-error');
+      const unlockBtn = document.getElementById('unlock-btn');
+      const quickAccessBtn = document.getElementById('quick-access-btn');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+
+      const kpiOrders = document.getElementById('kpi-orders');
+      const kpiRevenue = document.getElementById('kpi-revenue');
+      const kpiCoins = document.getElementById('kpi-coins');
+      const kpiMethods = document.getElementById('kpi-methods');
+      const filterSearch = document.getElementById('filter-search');
+      const filterMethod = document.getElementById('filter-method');
+      const tbody = document.getElementById('orders-tbody');
+      const emptyState = document.getElementById('empty-state');
+
+      function readOrders() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function writeOrders(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBdTime(iso) {
+        try {
+          return new Intl.DateTimeFormat('en-BD', {
+            timeZone: 'Asia/Dhaka',
+            month: 'short',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          }).format(new Date(iso));
+        } catch {
+          return iso;
+        }
+      }
+
+      function unlock() {
+        sessionStorage.setItem('ssb_admin_unlocked', '1');
+        lockScreen.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        loadAndRender();
+      }
+
+      unlockBtn.addEventListener('click', () => {
+        if (passInput.value.trim() === 'ssb2026') {
+          lockError.classList.add('hidden');
+          unlock();
+        } else {
+          lockError.classList.remove('hidden');
+        }
+      });
+
+      passInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') unlockBtn.click();
+      });
+
+      quickAccessBtn.addEventListener('click', unlock);
+
+      function loadAndRender() {
+        const orders = readOrders();
+        const stats = orders.reduce(
+          (acc, o) => {
+            acc.totalOrders += 1;
+            acc.totalRevenueBdt += Number(o.price_bdt || 0);
+            acc.totalCoins += Number(o.package_coins || 0);
+            acc.byMethod[o.payment_method] = (acc.byMethod[o.payment_method] || 0) + 1;
+            return acc;
+          },
+          { totalOrders: 0, totalRevenueBdt: 0, totalCoins: 0, byMethod: {} }
+        );
+
+        kpiOrders.textContent = Number(stats.totalOrders).toLocaleString();
+        kpiRevenue.textContent = '৳ ' + Number(stats.totalRevenueBdt).toLocaleString();
+        kpiCoins.textContent = Number(stats.totalCoins).toLocaleString();
+        const m = stats.byMethod;
+        kpiMethods.textContent = `bKash: ${m.bKash || 0} • Nagad: ${m.Nagad || 0}`;
+
+        const q = filterSearch.value.trim().toLowerCase();
+        const methodFilter = filterMethod.value;
+
+        const filtered = orders.filter((o) => {
+          if (methodFilter && o.payment_method !== methodFilter) return false;
+          if (!q) return true;
+          return (
+            String(o.txn_id).toLowerCase().includes(q) ||
+            String(o.tiktok_username).toLowerCase().includes(q) ||
+            String(o.display_name).toLowerCase().includes(q) ||
+            String(o.payment_trx_id).toLowerCase().includes(q) ||
+            String(o.sender_number).toLowerCase().includes(q)
+          );
+        });
+
+        tbody.innerHTML = '';
+        emptyState.classList.toggle('hidden', filtered.length > 0);
+
+        filtered.forEach((o) => {
+          const tr = document.createElement('tr');
+          const fallbackSvg = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" rx="30" fill="#140B24"/><text x="30" y="37" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#fff">${esc((o.tiktok_username || 'S')[0].toUpperCase())}</text></svg>`)}`;
+          const safeAvatar = esc(o.avatar_url || fallbackSvg);
+          tr.innerHTML = `
+            <td class="mono" style="color:#F5B700; font-weight:700;">${esc(o.txn_id)}</td>
+            <td>
+              <div class="user-cell">
+                <img src="${safeAvatar}" referrerpolicy="no-referrer" alt="" />
+                <div>
+                  <div style="font-weight:700;">${esc(o.display_name)}</div>
+                  <div class="mono" style="font-size:0.76rem; color:#25F4EE;">@${esc(o.tiktok_username)}</div>
+                </div>
+              </div>
+            </td>
+            <td style="font-weight:700;">${Number(o.package_coins).toLocaleString()} Coins</td>
+            <td style="font-weight:700;">৳ ${Number(o.price_bdt).toLocaleString()}</td>
+            <td><span class="badge badge-${esc(o.payment_method)}">${esc(o.payment_method)}</span></td>
+            <td>
+              <div class="mono" style="font-size:0.8rem;">${esc(o.sender_number)}</div>
+              <div class="mono" style="font-size:0.74rem; color:#A99EC3;">Trx: ${esc(o.payment_trx_id)}</div>
+            </td>
+            <td>
+              <select class="status-select" data-id="${esc(o.id)}">
+                ${['DISPATCHED', 'SUCCESS', 'PENDING', 'COMPLETED']
+                  .map((s) => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`)
+                  .join('')}
+              </select>
+            </td>
+            <td style="color:#A99EC3; font-size:0.76rem;">
+              <div style="color:#25F4EE; text-transform:uppercase; font-weight:700;">${esc(o.dispatch_channel || 'whatsapp')}</div>
+              <div>${esc(formatBdTime(o.created_at))}</div>
+            </td>
+            <td>
+              <button type="button" class="btn-del" data-del-id="${esc(o.id)}">Delete</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('.status-select').forEach((sel) => {
+          sel.addEventListener('change', () => {
+            const list = readOrders().map((item) =>
+              String(item.id) === String(sel.dataset.id) ? { ...item, status: sel.value } : item
+            );
+            writeOrders(list);
+          });
+        });
+
+        tbody.querySelectorAll('.btn-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const list = readOrders().filter((item) => String(item.id) !== String(btn.dataset.delId));
+            writeOrders(list);
+            loadAndRender();
+          });
+        });
+      }
+
+      filterSearch.addEventListener('input', loadAndRender);
+      filterMethod.addEventListener('change', loadAndRender);
+      refreshBtn.addEventListener('click', loadAndRender);
+      clearAllBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        loadAndRender();
+      });
+
+      if (sessionStorage.getItem('ssb_admin_unlocked') === '1') {
+        unlock();
+      }
+    })();
+  </script>
+</body>
+</html>
