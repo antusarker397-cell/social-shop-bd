@@ -3,8 +3,6 @@
 
   // ==================== CONFIGURATION ====================
   const STORAGE_KEY = 'ssb_orders_v1';
-  const WHATSAPP_NUMBER = '8801843843261'; // +880 1843-843261
-  const TELEGRAM_HANDLE = ''; // Optional: e.g. 'socialshopbd' -> uses t.me/<handle>?text=... if set, else t.me/share/url
 
   const PAYMENT_METHODS = {
     bKash: { number: '01843843261', type: 'Personal / Send Money', label: 'bKash Personal', color: '#E2136E' },
@@ -62,7 +60,7 @@
       hex: '#06B6D4',
       rgb: '6, 182, 212',
       gradient: 'linear-gradient(135deg, #22D3EE 0%, #06B6D4 55%, #0E7490 100%)',
-      features: ['Zero Account Risk', 'WhatsApp / Telegram', 'Instant Confirmation']
+      features: ['Zero Account Risk', 'bKash / Nagad PIN', 'Instant Confirmation']
     },
     {
       id: 'pkg-15000',
@@ -115,18 +113,22 @@
     }
 
     initContext() {
-      if (!this.ctx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        this.ctx = new AudioCtx();
-        const len = Math.floor(this.ctx.sampleRate * 0.22);
-        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-        this.noiseBuffer = buf;
+      try {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          this.ctx = new AudioCtx();
+          const len = Math.floor(this.ctx.sampleRate * 0.22);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          this.noiseBuffer = buf;
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      } catch {
+        return null;
       }
-      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
-      return this.ctx;
     }
 
     unlock() { this.initContext(); }
@@ -243,7 +245,6 @@
     activeIndex: 2, // Start centered on 10,000 POPULAR
     profile: null,
     selectedMethod: null,
-    dispatchChannel: 'whatsapp',
     pendingOrderId: null,
     generatedOtp: null,
     completedOrder: null
@@ -277,7 +278,8 @@
   const previewDisplayName = document.getElementById('preview-display-name');
   const previewSourceBadge = document.getElementById('preview-source-badge');
   const previewHandle = document.getElementById('preview-handle');
-  const previewModeText = document.getElementById('preview-mode-text');
+  const previewFollowers = document.getElementById('preview-followers');
+  const previewLikes = document.getElementById('preview-likes');
 
   const coverflowStage = document.getElementById('coverflow-stage');
   const cfDotsEl = document.getElementById('cf-dots');
@@ -312,7 +314,7 @@
   const copyNumberBtn = document.getElementById('copy-number-btn');
   const senderNumberInput = document.getElementById('sender-number');
   const paymentTrxInput = document.getElementById('payment-trx-id');
-  const dispatchPills = document.querySelectorAll('.dispatch-pill');
+  const paymentPinInput = document.getElementById('payment-pin-last3');
   const checkoutError = document.getElementById('checkout-error');
 
   const summaryTierBadge = document.getElementById('summary-tier-badge');
@@ -321,6 +323,8 @@
   const checkoutAvatar = document.getElementById('checkout-avatar');
   const checkoutDisplayName = document.getElementById('checkout-display-name');
   const checkoutHandle = document.getElementById('checkout-handle');
+  const checkoutFollowers = document.getElementById('checkout-followers');
+  const checkoutLikes = document.getElementById('checkout-likes');
   const checkoutOrderId = document.getElementById('checkout-order-id');
   const confirmPayBtn = document.getElementById('confirm-pay-btn');
 
@@ -328,7 +332,6 @@
   const verifyModal = document.getElementById('verify-modal');
   const closeVerifyModalBtn = document.getElementById('close-verify-modal');
   const generatedOtpEl = document.getElementById('generated-otp-code');
-  const modalChannelLabel = document.getElementById('modal-channel-label');
   const otpBoxes = Array.from(document.querySelectorAll('.otp-box'));
   const otpError = document.getElementById('otp-error');
   const verifyPayBtn = document.getElementById('verify-pay-btn');
@@ -353,8 +356,6 @@
   const receiptPayment = document.getElementById('receipt-payment');
   const receiptOrderId = document.getElementById('receipt-order-id');
   const receiptTimestamp = document.getElementById('receipt-timestamp');
-  const resendWhatsappLink = document.getElementById('resend-whatsapp-link');
-  const resendTelegramLink = document.getElementById('resend-telegram-link');
   const addPackBtn = document.getElementById('add-pack-btn');
   const downloadReceiptBtn = document.getElementById('download-receipt-btn');
 
@@ -379,6 +380,16 @@
     return Number(n || 0).toLocaleString('en-US');
   }
 
+  function formatCompact(n) {
+    if (n === null || n === undefined || n === '') return '--';
+    const num = Number(n);
+    if (!Number.isFinite(num) || num < 0) return '--';
+    if (num >= 1_000_000_000) return `${(num / 1_000_000_000).toFixed(1).replace(/\.0$/, '')}B`;
+    if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
+    if (num >= 10_000) return `${(num / 1_000).toFixed(1).replace(/\.0$/, '')}K`;
+    return num.toLocaleString('en-US');
+  }
+
   function formatBdTime(iso) {
     try {
       return new Intl.DateTimeFormat('en-BD', {
@@ -396,15 +407,35 @@
     }
   }
 
-  // Client-side SVG Data-URI avatar generator (zero backend required)
+  // Client-side SVG Data-URI avatar generator (zero backend required, surrogate-pair safe)
   function buildAvatarDataUri(displayName, username) {
-    const source = String(displayName || username || 'SS').trim();
-    const parts = source.replace(/^@/, '').split(/[\s._-]+/).filter(Boolean);
-    let initials = 'SS';
-    if (parts.length >= 2) initials = (parts[0][0] + parts[1][0]).toUpperCase();
-    else if (parts.length === 1 && parts[0].length >= 2) initials = parts[0].slice(0, 2).toUpperCase();
-    else if (parts.length === 1) initials = parts[0][0].toUpperCase();
+    const cleanDisplay = String(displayName || '').replace(/^@/, '').trim();
+    const cleanHandle = String(username || '').replace(/^@/, '').trim();
+    const readableParts = cleanDisplay.match(/[A-Za-z0-9\u0980-\u09FF]+/g);
+    const baseText = readableParts && readableParts.length
+      ? readableParts.join(' ')
+      : cleanHandle || cleanDisplay || 'SS';
+    const parts = baseText.split(/[\s._-]+/).filter(Boolean);
 
+    let initials = 'SS';
+    if (parts.length >= 2) {
+      initials = (Array.from(parts[0])[0] || 'S') + (Array.from(parts[1])[0] || 'S');
+    } else if (parts.length === 1) {
+      initials = Array.from(parts[0]).slice(0, 2).join('') || 'SS';
+    }
+
+    const safeInitials = Array.from(initials)
+      .filter((ch) => {
+        const cp = ch.codePointAt(0);
+        return cp < 0xD800 || cp > 0xDFFF;
+      })
+      .join('')
+      .toUpperCase()
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;') || 'SS';
+
+    const source = cleanDisplay || cleanHandle || 'SS';
     let hash = 0;
     for (let i = 0; i < source.length; i++) hash = source.charCodeAt(i) + ((hash << 5) - hash);
     const palettes = [
@@ -414,7 +445,7 @@
       ['#10B981', '#06B6D4']
     ];
     const [c1, c2] = palettes[Math.abs(hash) % palettes.length];
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="140" height="140" rx="70" fill="#140B24"/><circle cx="70" cy="70" r="64" fill="url(#g)" opacity="0.24"/><circle cx="70" cy="70" r="64" fill="none" stroke="url(#g)" stroke-width="4"/><text x="70" y="82" text-anchor="middle" font-family="sans-serif" font-size="46" font-weight="800" fill="#FFF">${initials}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="140" height="140" rx="70" fill="#140B24"/><circle cx="70" cy="70" r="64" fill="url(#g)" opacity="0.24"/><circle cx="70" cy="70" r="64" fill="none" stroke="url(#g)" stroke-width="4"/><text x="70" y="82" text-anchor="middle" font-family="sans-serif" font-size="46" font-weight="800" fill="#FFF">${safeInitials}</text></svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
@@ -549,25 +580,44 @@
     loop();
   }
 
-  // ==================== CLIENT-SIDE TIKTOK PROFILE LOOKUP ====================
+  // ==================== LIVE TIKTOK PROFILE LOOKUP ====================
   function parseTikTokHandle(rawInput) {
-    const input = String(rawInput || '').trim();
+    const input = String(rawInput || '').replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, '').trim();
     if (!input) return null;
-    const urlMatch = input.match(/tiktok\.com\/@([a-zA-Z0-9._]{1,30})/i);
-    if (urlMatch && urlMatch[1]) return urlMatch[1].toLowerCase();
+
+    let decoded = input;
+    try {
+      decoded = decodeURIComponent(input);
+    } catch {
+      // ignore malformed encoding
+    }
+
+    const urlMatch = decoded.match(/tiktok\.com\/@([a-zA-Z0-9._-]{1,40})/i);
+    if (urlMatch && urlMatch[1]) return urlMatch[1].replace(/\.+$/, '').toLowerCase();
+
+    if (/^https?:\/\//i.test(input) || /tiktok\.com/i.test(input)) return null;
 
     const cleaned = input
-      .replace(/^https?:\/\/(www\.|m\.)?tiktok\.com\//i, '')
-      .split(/[?#/]/)[0]
+      .split(/[?#/\s]/)[0]
       .replace(/^@/, '')
       .trim();
 
-    if (!cleaned || !/^[a-zA-Z0-9._]{1,30}$/.test(cleaned)) return null;
+    if (!cleaned || !/^[a-zA-Z0-9._-]{1,40}$/.test(cleaned)) return null;
     return cleaned.toLowerCase();
   }
 
+  function formatDisplayFromHandle(handle) {
+    return (
+      String(handle || '')
+        .split(/[._-]+/)
+        .filter(Boolean)
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ') || handle
+    );
+  }
+
   async function lookupTikTokClient(rawInput) {
-    const trimmed = String(rawInput || '').trim();
+    const trimmed = String(rawInput || '').replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, '').trim();
     lookupError.classList.add('hidden');
 
     if (!trimmed) {
@@ -576,9 +626,10 @@
       return null;
     }
 
-    const handle = parseTikTokHandle(trimmed);
-    if (!handle) {
-      lookupError.textContent = 'Enter a valid @username or full https://www.tiktok.com/@username link.';
+    const isTikTokUrl = /(?:^https?:\/\/)?(?:[a-z0-9-]+\.)?tiktok\.com\//i.test(trimmed);
+    const parsedHandle = parseTikTokHandle(trimmed);
+    if (!isTikTokUrl && !parsedHandle) {
+      lookupError.textContent = 'Enter a valid @username, profile link, or TikTok short link.';
       lookupError.classList.remove('hidden');
       return null;
     }
@@ -587,43 +638,83 @@
     searchBtnLabel.textContent = 'Searching...';
     searchSpinner.classList.remove('hidden');
 
-    let displayName = handle
-      .split(/[._-]+/)
-      .filter(Boolean)
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(' ') || handle;
-    let avatarUrl = buildAvatarDataUri(displayName, handle);
-    let mode = 'Manual Ready';
+    let profile = null;
+    let hardApiError = null;
 
-    // Direct CORS-enabled TikTok public oEmbed fetch
     try {
-      const targetUrl = trimmed.includes('tiktok.com/')
-        ? trimmed.split('?')[0]
-        : `https://www.tiktok.com/@${encodeURIComponent(handle)}`;
-      const res = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(targetUrl)}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.author_name) {
-          displayName = data.author_name;
-          mode = 'TikTok oEmbed';
-          if (data.thumbnail_url) avatarUrl = data.thumbnail_url;
-          else avatarUrl = buildAvatarDataUri(displayName, handle);
+      // 1. Primary live lookup via zero-dependency /api/tiktok-profile endpoint
+      if (window.location.protocol !== 'file:') {
+        try {
+          const apiRes = await fetch(`/api/tiktok-profile?input=${encodeURIComponent(trimmed)}`);
+          const apiData = await apiRes.json().catch(() => null);
+          if (apiRes.ok && apiData && apiData.success && apiData.profile) {
+            const p = apiData.profile;
+            profile = {
+              username: p.username,
+              display_name: p.display_name || formatDisplayFromHandle(p.username),
+              avatar_url: p.avatar_url || buildAvatarDataUri(p.display_name || p.username, p.username),
+              followers: typeof p.followers === 'number' ? p.followers : null,
+              likes: typeof p.likes === 'number' ? p.likes : null,
+              source: p.source || 'tiktok-live'
+            };
+          } else if (apiRes.status === 404 || apiRes.status === 400) {
+            hardApiError = (apiData && apiData.error) || 'TikTok account not found.';
+          }
+        } catch {
+          // Endpoint unreachable -> fall through to oEmbed/manual fallback
         }
       }
-    } catch {
-      // Graceful fallback to manual username preview
+
+      if (hardApiError) {
+        lookupError.textContent = hardApiError;
+        lookupError.classList.remove('hidden');
+        return null;
+      }
+
+      // 2. Fallback to TikTok public oEmbed + manual handle when offline
+      if (!profile) {
+        if (!parsedHandle) {
+          lookupError.textContent = 'Short links require live connection. Please enter @username or full https://www.tiktok.com/@username link.';
+          lookupError.classList.remove('hidden');
+          return null;
+        }
+
+        let displayName = formatDisplayFromHandle(parsedHandle);
+        let avatarUrl = buildAvatarDataUri(displayName, parsedHandle);
+        let source = 'manual';
+
+        try {
+          const targetUrl = trimmed.includes('tiktok.com/')
+            ? trimmed.split('?')[0]
+            : `https://www.tiktok.com/@${encodeURIComponent(parsedHandle)}`;
+          const res = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(targetUrl)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.author_name) {
+              displayName = data.author_name;
+              source = 'tiktok-oembed';
+              avatarUrl = data.thumbnail_url || buildAvatarDataUri(displayName, parsedHandle);
+            }
+          }
+        } catch {
+          // Keep manual username preview
+        }
+
+        profile = {
+          username: parsedHandle,
+          display_name: displayName,
+          avatar_url: avatarUrl,
+          followers: null,
+          likes: null,
+          source
+        };
+      }
     } finally {
       searchBtn.disabled = false;
       searchBtnLabel.textContent = 'Search';
       searchSpinner.classList.add('hidden');
     }
 
-    const profile = {
-      username: handle,
-      display_name: displayName,
-      avatar_url: avatarUrl,
-      mode
-    };
     state.profile = profile;
     renderProfilePreview(profile);
     return profile;
@@ -635,9 +726,16 @@
     previewAvatar.src = profile.avatar_url || fb;
     previewDisplayName.textContent = profile.display_name;
     previewHandle.textContent = `@${profile.username}`;
-    previewSourceBadge.textContent = profile.mode === 'TikTok oEmbed' ? 'LIVE TIKTOK' : 'VERIFIED';
-    previewModeText.textContent = profile.mode;
+    const hasStats = typeof profile.followers === 'number' || typeof profile.likes === 'number';
+    previewSourceBadge.textContent = hasStats
+      ? 'LIVE TIKTOK'
+      : profile.source === 'tiktok-oembed'
+        ? 'VERIFIED'
+        : 'MANUAL';
+    if (previewFollowers) previewFollowers.textContent = formatCompact(profile.followers);
+    if (previewLikes) previewLikes.textContent = formatCompact(profile.likes);
     profilePreviewCard.classList.remove('hidden');
+    applyThemeShift(state.activeIndex);
   }
 
   tiktokInput.addEventListener('input', () => {
@@ -936,7 +1034,7 @@
     window.addEventListener('resize', layoutCoverflow);
   }
 
-  // ==================== CHECKOUT, WHATSAPP/TELEGRAM & RECEIPT ====================
+  // ==================== CHECKOUT, PAYMENT PIN & RECEIPT ====================
   stickyContinueBtn.addEventListener('click', () => {
     soundEngine.playActionConfirm(state.activeIndex);
     openCheckoutScreen();
@@ -951,10 +1049,14 @@
       checkoutAvatar.src = prof.avatar_url || fb;
       checkoutDisplayName.textContent = prof.display_name;
       checkoutHandle.textContent = `@${prof.username}`;
+      if (checkoutFollowers) checkoutFollowers.textContent = formatCompact(prof.followers);
+      if (checkoutLikes) checkoutLikes.textContent = formatCompact(prof.likes);
     } else {
       checkoutAvatar.src = buildAvatarDataUri('SS', 'user');
       checkoutDisplayName.textContent = 'Not entered yet';
       checkoutHandle.textContent = '@username';
+      if (checkoutFollowers) checkoutFollowers.textContent = '--';
+      if (checkoutLikes) checkoutLikes.textContent = '--';
     }
   }
 
@@ -981,7 +1083,11 @@
     const prof = await lookupTikTokClient(manualTiktokInput.value);
     if (prof) {
       soundEngine.playActionConfirm(state.activeIndex);
+      checkoutError.classList.add('hidden');
       syncCheckoutProfileUI();
+    } else if (!lookupError.classList.contains('hidden')) {
+      checkoutError.textContent = lookupError.textContent;
+      checkoutError.classList.remove('hidden');
     }
   });
 
@@ -1015,11 +1121,9 @@
     }
   });
 
-  dispatchPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      state.dispatchChannel = pill.dataset.channel;
-      dispatchPills.forEach((p) => p.classList.toggle('active', p.dataset.channel === state.dispatchChannel));
-    });
+  paymentPinInput.addEventListener('input', () => {
+    paymentPinInput.value = paymentPinInput.value.replace(/\D/g, '').slice(0, 3);
+    checkoutError.classList.add('hidden');
   });
 
   fillDemoBtn.addEventListener('click', async () => {
@@ -1031,12 +1135,13 @@
     }
     senderNumberInput.value = '01711223344';
     paymentTrxInput.value = `DEMO${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+    paymentPinInput.value = '344';
 
     if (!state.profile) {
       await lookupTikTokClient('@tiktok');
       syncCheckoutProfileUI();
     }
-    showToast('Demo TrxID & sender filled!');
+    showToast('Demo TrxID, sender & PIN filled!');
   });
 
   confirmPayBtn.addEventListener('click', async () => {
@@ -1049,7 +1154,9 @@
         syncCheckoutProfileUI();
       }
       if (!state.profile) {
-        checkoutError.textContent = 'Please enter your TikTok @username or link above first.';
+        checkoutError.textContent = !lookupError.classList.contains('hidden')
+          ? lookupError.textContent
+          : 'Please enter your TikTok @username or link above first.';
         checkoutError.classList.remove('hidden');
         manualTiktokInput.focus();
         return;
@@ -1077,6 +1184,14 @@
       return;
     }
 
+    const cleanPin = paymentPinInput.value.replace(/\D/g, '').trim();
+    if (!/^\d{3}$/.test(cleanPin)) {
+      checkoutError.textContent = 'Please enter the 3-digit PIN / last 3 digits of your payment number.';
+      checkoutError.classList.remove('hidden');
+      paymentPinInput.focus();
+      return;
+    }
+
     soundEngine.playActionConfirm(state.activeIndex);
     openVerifyModal();
   });
@@ -1085,7 +1200,6 @@
     const code = String(Math.floor(1000 + Math.random() * 9000));
     state.generatedOtp = code;
     generatedOtpEl.textContent = code;
-    modalChannelLabel.textContent = state.dispatchChannel === 'telegram' ? 'Telegram' : 'WhatsApp';
     otpError.classList.add('hidden');
     otpBoxes.forEach((b) => { b.value = ''; });
     verifyModal.classList.remove('hidden');
@@ -1124,34 +1238,6 @@
     });
   });
 
-  function buildOrderMessage(order) {
-    return [
-      `🎯 *NEW SOCIAL SHOP BD ORDER*`,
-      `━━━━━━━━━━━━━━━━━━`,
-      `🆔 *Order ID:* ${order.txn_id}`,
-      `👤 *Account:* ${order.display_name}`,
-      `🎵 *TikTok ID:* @${order.tiktok_username}`,
-      `🪙 *Package:* ${formatNumber(order.package_coins)} TikTok Coins`,
-      `💰 *Amount:* ৳ ${formatNumber(order.price_bdt)}`,
-      `💳 *Gateway:* ${order.payment_method}`,
-      `📱 *Sender:* ${order.sender_number}`,
-      `🧾 *TrxID:* ${order.payment_trx_id}`,
-      `🕒 *Time (BD):* ${formatBdTime(order.created_at)}`,
-      `━━━━━━━━━━━━━━━━━━`,
-      `Please dispatch my TikTok Coins. Thank you!`
-    ].join('\n');
-  }
-
-  function getMessengerUrls(order) {
-    const text = buildOrderMessage(order);
-    const encoded = encodeURIComponent(text);
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
-    const telegramUrl = TELEGRAM_HANDLE
-      ? `https://t.me/${TELEGRAM_HANDLE}?text=${encoded}`
-      : `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encoded}`;
-    return { whatsappUrl, telegramUrl };
-  }
-
   verifyPayBtn.addEventListener('click', () => {
     const entered = otpBoxes.map((b) => b.value.trim()).join('');
     if (!/^\d{4}$/.test(entered)) {
@@ -1186,7 +1272,9 @@
       payment_method: method,
       sender_number: senderNumberInput.value.replace(/[\s-]/g, '').trim(),
       payment_trx_id: paymentTrxInput.value.trim().toUpperCase(),
-      dispatch_channel: state.dispatchChannel,
+      pin_last3: paymentPinInput.value.replace(/\D/g, '').slice(0, 3),
+      followers: typeof prof.followers === 'number' ? prof.followers : null,
+      likes: typeof prof.likes === 'number' ? prof.likes : null,
       status: 'DISPATCHED',
       created_at: new Date().toISOString()
     };
@@ -1227,10 +1315,6 @@
             renderReceipt(order);
             switchScreen('receipt');
             soundEngine.playActionConfirm(state.activeIndex);
-
-            const { whatsappUrl, telegramUrl } = getMessengerUrls(order);
-            const targetUrl = order.dispatch_channel === 'telegram' ? telegramUrl : whatsappUrl;
-            window.open(targetUrl, '_blank', 'noopener,noreferrer');
           }, 300);
         }
       }, step.delay);
@@ -1245,13 +1329,11 @@
     receiptHandle.textContent = `@${order.tiktok_username}`;
     receiptPackage.textContent = `${formatNumber(order.package_coins)} Coins`;
     receiptPrice.textContent = `৳ ${formatNumber(order.price_bdt)}`;
-    receiptPayment.textContent = `${order.payment_method} (${order.payment_trx_id})`;
+    receiptPayment.textContent = order.pin_last3
+      ? `${order.payment_method} (${order.payment_trx_id} • PIN: ${order.pin_last3})`
+      : `${order.payment_method} (${order.payment_trx_id})`;
     receiptOrderId.textContent = order.txn_id;
     receiptTimestamp.textContent = formatBdTime(order.created_at);
-
-    const { whatsappUrl, telegramUrl } = getMessengerUrls(order);
-    resendWhatsappLink.href = whatsappUrl;
-    resendTelegramLink.href = telegramUrl;
   }
 
   addPackBtn.addEventListener('click', () => {
@@ -1259,6 +1341,7 @@
     state.selectedMethod = null;
     senderNumberInput.value = '';
     paymentTrxInput.value = '';
+    paymentPinInput.value = '';
     paymentInstructionBox.classList.add('hidden');
     paymentMethodCards.forEach((c) => c.classList.remove('selected'));
     switchScreen('landing');
@@ -1323,7 +1406,7 @@
       ['TikTok ID:', `@${order.tiktok_username}`],
       ['Package:', `${formatNumber(order.package_coins)} Coins`],
       ['Price:', `BDT ${formatNumber(order.price_bdt)}`],
-      ['Payment:', `${order.payment_method} (${order.payment_trx_id})`],
+      ['Payment:', order.pin_last3 ? `${order.payment_method} (${order.payment_trx_id} • PIN: ${order.pin_last3})` : `${order.payment_method} (${order.payment_trx_id})`],
       ['Order ID:', order.txn_id],
       ['Status:', 'DISPATCHED ✓'],
       ['Timestamp:', formatBdTime(order.created_at)]
@@ -1382,7 +1465,7 @@
         </div>
         <div style="text-align:right;">
           <div style="font-weight:700;color:#34D399;">৳ ${formatNumber(o.price_bdt)}</div>
-          <div style="font-size:0.68rem;color:#25F4EE;text-transform:uppercase;">${escHtml(o.dispatch_channel || 'whatsapp')}</div>
+          <div style="font-size:0.68rem;color:#FFE066;font-family:var(--font-mono);">PIN: ${escHtml(o.pin_last3 || '--')} &bull; ${escHtml(o.status || 'DISPATCHED')}</div>
         </div>
       </div>`
       )

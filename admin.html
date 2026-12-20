@@ -106,7 +106,6 @@
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
     .badge-bKash { background: rgba(226, 19, 110, 0.22); color: #ff69ab; }
     .badge-Nagad { background: rgba(246, 146, 30, 0.22); color: #ffb357; }
-    .badge-Rocket { background: rgba(140, 52, 148, 0.28); color: #e28ce9; }
     .status-select { padding: 5px 9px; border-radius: 8px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; font-weight: 700; font-size: 0.75rem; outline: none; cursor: pointer; }
     .btn-del { padding: 5px 9px; border-radius: 8px; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.35); color: #fda4af; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
     .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
@@ -164,7 +163,7 @@
       </div>
 
       <div class="toolbar">
-        <input id="filter-search" class="search-box" type="text" placeholder="Search by Order ID, @username, TrxID, or Sender number..." />
+        <input id="filter-search" class="search-box" type="text" placeholder="Search by Order ID, @username, TrxID, PIN, or Sender number..." />
         <select id="filter-method" class="filter-select">
           <option value="">All Gateways</option>
           <option value="bKash">bKash</option>
@@ -184,7 +183,7 @@
               <th>Payment</th>
               <th>Sender &amp; TrxID</th>
               <th>Status</th>
-              <th>Channel / Time</th>
+              <th>PIN / Time</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -306,6 +305,7 @@
             String(o.tiktok_username).toLowerCase().includes(q) ||
             String(o.display_name).toLowerCase().includes(q) ||
             String(o.payment_trx_id).toLowerCase().includes(q) ||
+            String(o.pin_last3 || '').toLowerCase().includes(q) ||
             String(o.sender_number).toLowerCase().includes(q)
           );
         });
@@ -343,7 +343,7 @@
               </select>
             </td>
             <td style="color:#A99EC3; font-size:0.76rem;">
-              <div style="color:#25F4EE; text-transform:uppercase; font-weight:700;">${esc(o.dispatch_channel || 'whatsapp')}</div>
+              <div class="mono" style="color:#FFE066; font-weight:700;">PIN: ${esc(o.pin_last3 || '--')}</div>
               <div>${esc(formatBdTime(o.created_at))}</div>
             </td>
             <td>

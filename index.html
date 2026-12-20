@@ -78,7 +78,7 @@
               Instant <span id="hero-gradient-word" class="text-gradient-gold">TikTok Coin</span> Top-Up for Creators
             </h1>
             <p class="hero-subtitle">
-              Paste your TikTok profile link or <span class="mono-tag">@username</span>, pick your 3D Coin Pack, and send via <strong>bKash</strong> or <strong>Nagad</strong> with instant WhatsApp / Telegram confirmation.
+              Paste your TikTok profile link or <span class="mono-tag">@username</span> to load live Followers &amp; Likes, pick your 3D Coin Pack, and pay securely via <strong>bKash</strong> or <strong>Nagad</strong>.
             </p>
           </div>
 
@@ -149,12 +149,12 @@
             </div>
             <div class="profile-stats">
               <div class="stat-pill">
-                <span class="stat-label">Account</span>
-                <strong id="preview-status-text" class="stat-value">Ready</strong>
+                <span class="stat-label">Followers</span>
+                <strong id="preview-followers" class="stat-value">0</strong>
               </div>
               <div class="stat-pill">
-                <span class="stat-label">Mode</span>
-                <strong id="preview-mode-text" class="stat-value">oEmbed</strong>
+                <span class="stat-label">Likes</span>
+                <strong id="preview-likes" class="stat-value">0</strong>
               </div>
             </div>
           </div>
@@ -289,7 +289,7 @@
               </div>
             </div>
             <p class="pro-footer-desc">
-              Bangladesh&apos;s trusted TikTok Coin top-up portal with instant verification, official rates, and fast WhatsApp / Telegram order dispatch.
+              Bangladesh&apos;s trusted TikTok Coin top-up portal with live profile verification, official rates, and instant bKash &amp; Nagad checkout.
             </p>
           </div>
 
@@ -321,19 +321,6 @@
                 </svg>
                 <span class="wm-bangla nagad-red">নগদ</span>
               </div>
-
-              <!-- Rocket Vector Wordmark Badge -->
-              <div class="partner-badge-white border-rocket">
-                <div class="rocket-text-stack">
-                  <span class="rocket-en">ROCKET</span>
-                  <span class="wm-bangla rocket-purple">রকেট</span>
-                </div>
-                <svg viewBox="0 0 64 64" class="wm-svg-sm" aria-hidden="true">
-                  <polygon points="10,28 54,12 36,52 29,35" fill="#8C3494" />
-                  <polygon points="54,12 29,35 36,52" fill="#6F2276" />
-                  <polygon points="10,28 54,12 29,35" fill="#A84AB0" />
-                </svg>
-              </div>
             </div>
           </div>
         </div>
@@ -342,7 +329,7 @@
           <div class="guarantee-row">
             <span>🛡️ 100% Official Coins</span>
             <span>⚡ 1–3 Min Instant Delivery</span>
-            <span>🔐 WhatsApp &amp; Telegram Dispatch</span>
+            <span>🔐 256-Bit Encrypted Checkout</span>
           </div>
           <span class="copyright-text">&copy; 2026 Social Shop BD</span>
         </div>
@@ -429,7 +416,7 @@
                 <span id="instruction-type" class="method-type">Personal / Send Money</span>
               </div>
               <p class="instruction-copy">
-                Send Money <strong id="instruction-amount" class="highlight-bdt">৳ 0</strong> to the official number below, then enter your Sender Number &amp; TrxID:
+                Send Money <strong id="instruction-amount" class="highlight-bdt">৳ 0</strong> to the official number below, then enter your Sender Number, TrxID &amp; Last 3 Digits (PIN):
               </p>
               <div class="number-copy-row">
                 <div>
@@ -439,7 +426,7 @@
                 <button type="button" id="copy-number-btn" class="btn-copy">Copy</button>
               </div>
 
-              <div class="checkout-fields">
+              <div class="checkout-fields checkout-fields-3">
                 <div class="field-group">
                   <label for="sender-number">Your Sender Number</label>
                   <input id="sender-number" type="tel" inputmode="numeric" maxlength="14" placeholder="017XXXXXXXX" required />
@@ -448,18 +435,9 @@
                   <label for="payment-trx-id">Transaction ID (TrxID)</label>
                   <input id="payment-trx-id" type="text" maxlength="40" placeholder="e.g. BL9K4X2P8Q" autocapitalize="characters" required />
                 </div>
-              </div>
-
-              <!-- Dispatch Channel Selector: WhatsApp / Telegram -->
-              <div class="dispatch-channel-wrap">
-                <span class="dispatch-label">Send Order Confirmation Via:</span>
-                <div class="dispatch-pills">
-                  <button type="button" class="dispatch-pill active" data-channel="whatsapp">
-                    💬 WhatsApp
-                  </button>
-                  <button type="button" class="dispatch-pill" data-channel="telegram">
-                    ✈️ Telegram
-                  </button>
+                <div class="field-group">
+                  <label for="payment-pin-last3">Last 3 Digits (PIN)</label>
+                  <input id="payment-pin-last3" type="tel" inputmode="numeric" maxlength="3" placeholder="e.g. 344" required />
                 </div>
               </div>
             </div>
@@ -516,6 +494,14 @@
                 <span id="checkout-handle" class="v-val mono text-cyan">@username</span>
               </div>
               <div class="verify-row">
+                <span class="v-key">Social Followers</span>
+                <span id="checkout-followers" class="v-val">0</span>
+              </div>
+              <div class="verify-row">
+                <span class="v-key">Social Likes</span>
+                <span id="checkout-likes" class="v-val">0</span>
+              </div>
+              <div class="verify-row">
                 <span class="v-key">Order ID</span>
                 <span id="checkout-order-id" class="v-val mono text-gold">SSB-000000</span>
               </div>
@@ -524,7 +510,7 @@
             <button type="button" id="confirm-pay-btn" class="btn-primary-cta">
               Confirm Order
             </button>
-            <p class="encrypted-caption">SAVES TO HISTORY &bull; OPENS WHATSAPP / TELEGRAM</p>
+            <p class="encrypted-caption">ENCRYPTED TRANSACTION &bull; SOCIAL SHOP BD</p>
           </div>
         </aside>
       </div>
@@ -559,7 +545,7 @@
         </div>
 
         <h2 class="terminal-title">ANALYZING ENCRYPTION</h2>
-        <p class="terminal-subtitle">Preparing your pre-filled order message &amp; saving history...</p>
+        <p class="terminal-subtitle">Performing deep security audit &amp; verifying your transaction...</p>
 
         <div class="steps-grid">
           <div class="step-card" id="proc-step-1">
@@ -576,7 +562,7 @@
           </div>
           <div class="step-card" id="proc-step-4">
             <div class="step-top"><span class="step-code">STEP 04</span><span class="step-indicator"></span></div>
-            <div class="step-name">Launching Dispatch Message</div>
+            <div class="step-name">Coin Dispatch Verification</div>
           </div>
         </div>
 
@@ -613,7 +599,7 @@
               <span>ORDER COMPLETE</span>
             </div>
             <p class="receipt-subtitle">
-              Saved to your browser history and ready to send via WhatsApp or Telegram.
+              Your Social Shop BD order has been verified and saved to your order history.
             </p>
           </div>
 
@@ -632,15 +618,6 @@
 
           <p class="receipt-footer-note">Take a screenshot of this slip for records.</p>
         </article>
-
-        <div class="receipt-messenger-actions">
-          <a id="resend-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-messenger btn-wa">
-            💬 Send on WhatsApp
-          </a>
-          <a id="resend-telegram-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-messenger btn-tg">
-            ✈️ Send on Telegram
-          </a>
-        </div>
 
         <div class="receipt-actions">
           <button type="button" id="add-pack-btn" class="btn-receipt-primary">📦 Add Pack</button>
@@ -673,7 +650,7 @@
       <p class="modal-subtitle">
         Enter the 4-digit security confirmation code:
         <strong id="generated-otp-code" class="otp-badge">4829</strong>
-        to confirm &amp; open <span id="modal-channel-label">WhatsApp</span>
+        to authorize dispatch
       </p>
 
       <div class="otp-inputs" id="otp-inputs">
