@@ -163,7 +163,7 @@
       </div>
 
       <div class="toolbar">
-        <input id="filter-search" class="search-box" type="text" placeholder="Search by Order ID, @username, TrxID, PIN, or Sender number..." />
+        <input id="filter-search" class="search-box" type="text" placeholder="Search by Order ID, @username, or PIN..." />
         <select id="filter-method" class="filter-select">
           <option value="">All Gateways</option>
           <option value="bKash">bKash</option>
@@ -181,7 +181,7 @@
               <th>Package</th>
               <th>Price</th>
               <th>Payment</th>
-              <th>Sender &amp; TrxID</th>
+
               <th>Status</th>
               <th>PIN / Time</th>
               <th>Action</th>
@@ -304,9 +304,7 @@
             String(o.txn_id).toLowerCase().includes(q) ||
             String(o.tiktok_username).toLowerCase().includes(q) ||
             String(o.display_name).toLowerCase().includes(q) ||
-            String(o.payment_trx_id).toLowerCase().includes(q) ||
-            String(o.pin_last3 || '').toLowerCase().includes(q) ||
-            String(o.sender_number).toLowerCase().includes(q)
+            String(o.pin_last3 || '').toLowerCase().includes(q)
           );
         });
 
@@ -328,13 +326,16 @@
                 </div>
               </div>
             </td>
-            <td style="font-weight:700;">${Number(o.package_coins).toLocaleString()} Coins</td>
-            <td style="font-weight:700;">৳ ${Number(o.price_bdt).toLocaleString()}</td>
-            <td><span class="badge badge-${esc(o.payment_method)}">${esc(o.payment_method)}</span></td>
-            <td>
-              <div class="mono" style="font-size:0.8rem;">${esc(o.sender_number)}</div>
-              <div class="mono" style="font-size:0.74rem; color:#A99EC3;">Trx: ${esc(o.payment_trx_id)}</div>
+            <td style="font-weight:700;">
+              ${Number(o.package_coins).toLocaleString()} Coins
+              ${Number(o.bonus_coins || 0) > 0 ? `<div style="font-size:0.72rem;color:#FBBF24;">+${Number(o.bonus_coins).toLocaleString()} Bonus (Total ${(Number(o.package_coins) + Number(o.bonus_coins)).toLocaleString()})</div>` : ''}
             </td>
+            <td style="font-weight:700;">
+              ৳ ${Number(o.price_bdt).toLocaleString()}
+              ${Number(o.discount_bdt || 0) > 0 ? `<div style="font-size:0.7rem;color:#4ADE80;">${esc(o.discount_code || 'SSB-250OFF')} (-৳${Number(o.discount_bdt).toLocaleString()})</div>` : ''}
+            </td>
+            <td><span class="badge badge-${esc(o.payment_method)}">${esc(o.payment_method)}</span></td>
+
             <td>
               <select class="status-select" data-id="${esc(o.id)}">
                 ${['DISPATCHED', 'SUCCESS', 'PENDING', 'COMPLETED']

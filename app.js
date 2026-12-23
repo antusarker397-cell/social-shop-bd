@@ -13,93 +13,100 @@
     {
       id: 'pkg-5000',
       coins: 5000,
-      coinsLabel: '5,000 TIKTOK COINS',
-      priceBdt: 1250,
-      badge: null,
-      tier: 'Cyber Gold',
-      subtitle: 'Starter Creator Pack • Instant BD Dispatch',
+      bonusCoins: 500,
+      coinsLabel: '5,000 TikTok Coins',
+      priceBdt: 1650,
+      regularBdt: 1900,
+      badge: 'STARTER',
+      tier: 'Royal Starter',
+      subtitle: 'Instant Delivery • No Password',
       hex: '#F59E0B',
       rgb: '245, 158, 11',
-      gradient: 'linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #B45309 100%)',
-      features: ['1–3 Min Delivery', 'No Password Needed', 'bKash / Nagad']
+      gradient: 'linear-gradient(135deg, #FBBF24 0%, #D97706 100%)'
     },
     {
       id: 'pkg-7000',
       coins: 7000,
-      coinsLabel: '7,000 TIKTOK COINS',
-      priceBdt: 1450,
-      badge: null,
-      tier: 'Neon Emerald',
-      subtitle: 'Pro Gift Pack • Verified Coin Balance',
-      hex: '#10B981',
-      rgb: '16, 185, 129',
-      gradient: 'linear-gradient(135deg, #34D399 0%, #10B981 55%, #047857 100%)',
-      features: ['1–3 Min Delivery', 'No Password Needed', '24/7 Live Support']
+      bonusCoins: 500,
+      coinsLabel: '7,000 TikTok Coins',
+      priceBdt: 1950,
+      regularBdt: 2200,
+      badge: 'SAVE 250 TK',
+      tier: 'Emerald Elite',
+      subtitle: 'Instant Delivery • No Password',
+      hex: '#22C55E',
+      rgb: '34, 197, 94',
+      gradient: 'linear-gradient(135deg, #4ADE80 0%, #16A34A 100%)'
     },
     {
       id: 'pkg-10000',
       coins: 10000,
-      coinsLabel: '10,000 TIKTOK COINS',
-      priceBdt: 1950,
+      bonusCoins: 500,
+      coinsLabel: '10,000 TikTok Coins',
+      priceBdt: 2600,
+      regularBdt: 2850,
       badge: 'POPULAR',
-      tier: 'Electric Violet',
-      subtitle: 'Most Chosen Creator Top-Up in Bangladesh',
+      tier: 'Royal Popular',
+      subtitle: 'Most Chosen • Priority Dispatch',
       hex: '#A855F7',
       rgb: '168, 85, 247',
-      gradient: 'linear-gradient(135deg, #C084FC 0%, #A855F7 55%, #6D28D9 100%)',
-      features: ['Most Popular Pack', '100% Official Coins', 'Priority Dispatch']
+      gradient: 'linear-gradient(135deg, #C084FC 0%, #7C3AED 100%)'
     },
     {
       id: 'pkg-12500',
       coins: 12500,
-      coinsLabel: '12,500 TIKTOK COINS',
-      priceBdt: 2400,
-      badge: null,
-      tier: 'Hyper Cyan',
-      subtitle: 'Live Streamer Pack • High-Speed Tunnel',
+      bonusCoins: 500,
+      coinsLabel: '12,500 TikTok Coins',
+      priceBdt: 3200,
+      regularBdt: 3450,
+      badge: 'SAVE 250 TK',
+      tier: 'Diamond Crown',
+      subtitle: 'Instant Delivery • bKash / Nagad',
       hex: '#06B6D4',
       rgb: '6, 182, 212',
-      gradient: 'linear-gradient(135deg, #22D3EE 0%, #06B6D4 55%, #0E7490 100%)',
-      features: ['Zero Account Risk', 'bKash / Nagad PIN', 'Instant Confirmation']
+      gradient: 'linear-gradient(135deg, #22D3EE 0%, #0891B2 100%)'
     },
     {
       id: 'pkg-15000',
       coins: 15000,
-      coinsLabel: '15,000 TIKTOK COINS',
-      priceBdt: 2850,
-      badge: null,
-      tier: 'Crimson Rose',
-      subtitle: 'Studio Boost Pack • Maximum Gift Power',
-      hex: '#F43F5E',
-      rgb: '244, 63, 94',
-      gradient: 'linear-gradient(135deg, #FB7185 0%, #F43F5E 55%, #BE123C 100%)',
-      features: ['High-Volume Discount', 'No Password Needed', 'Instant BD Receipt']
+      bonusCoins: 500,
+      coinsLabel: '15,000 TikTok Coins',
+      priceBdt: 3750,
+      regularBdt: 4000,
+      badge: 'SAVE 250 TK',
+      tier: 'Ruby Sovereign',
+      subtitle: 'Instant Delivery • Official Coins',
+      hex: '#EF2B2D',
+      rgb: '239, 43, 45',
+      gradient: 'linear-gradient(135deg, #F87171 0%, #DC2626 100%)'
     },
     {
       id: 'pkg-17500',
       coins: 17500,
-      coinsLabel: '17,500 TIKTOK COINS',
-      priceBdt: 3300,
-      badge: null,
-      tier: 'Royal Cobalt',
-      subtitle: 'Elite Agency Pack • Dedicated Verification',
+      bonusCoins: 500,
+      coinsLabel: '17,500 TikTok Coins',
+      priceBdt: 4350,
+      regularBdt: 4600,
+      badge: 'SAVE 250 TK',
+      tier: 'Sapphire Majesty',
+      subtitle: 'VIP Queue • Official Verified',
       hex: '#3B82F6',
       rgb: '59, 130, 246',
-      gradient: 'linear-gradient(135deg, #60A5FA 0%, #3B82F6 55%, #1D4ED8 100%)',
-      features: ['VIP Queue Lane', '100% Official Coins', 'bKash / Nagad']
+      gradient: 'linear-gradient(135deg, #60A5FA 0%, #2563EB 100%)'
     },
     {
       id: 'pkg-20000',
       coins: 20000,
-      coinsLabel: '20,000 TIKTOK COINS',
-      priceBdt: 3700,
+      bonusCoins: 500,
+      coinsLabel: '20,000 TikTok Coins',
+      priceBdt: 4900,
+      regularBdt: 5150,
       badge: 'BEST VALUE',
-      tier: 'Solar Amber',
-      subtitle: 'Maximum BDT Savings • Flagship 20K Bundle',
+      tier: 'Imperial Best',
+      subtitle: 'Lowest Rate • Flagship Bundle',
       hex: '#FB923C',
       rgb: '251, 146, 60',
-      gradient: 'linear-gradient(135deg, #FDBA74 0%, #FB923C 50%, #C2410C 100%)',
-      features: ['Lowest Per-Coin Rate', 'Instant VIP Dispatch', 'Guaranteed Safe']
+      gradient: 'linear-gradient(135deg, #FDBA74 0%, #EA580C 100%)'
     }
   ];
 
@@ -243,6 +250,8 @@
   // ==================== STATE & DOM ====================
   const state = {
     activeIndex: 2, // Start centered on 10,000 POPULAR
+    voucherDiscountBdt: 250,
+    voucherCode: 'SSB-250OFF',
     profile: null,
     selectedMethod: null,
     pendingOrderId: null,
@@ -281,25 +290,18 @@
   const previewFollowers = document.getElementById('preview-followers');
   const previewLikes = document.getElementById('preview-likes');
 
-  const coverflowStage = document.getElementById('coverflow-stage');
-  const cfDotsEl = document.getElementById('cf-dots');
-  const cfPrevBtn = document.getElementById('cf-prev');
-  const cfNextBtn = document.getElementById('cf-next');
-  const cfOrbLeft = document.getElementById('cf-orb-left');
-  const cfOrbRight = document.getElementById('cf-orb-right');
+  const offerGrid = document.getElementById('offer-grid');
+  const voucherApplyBtn = document.getElementById('voucher-apply-btn');
+  const voucherActiveBadge = document.getElementById('voucher-active-badge');
+  const voucherCards = Array.from(document.querySelectorAll('.voucher-card'));
   const cfActivePill = document.getElementById('cf-active-pill');
   const cfActiveDot = document.getElementById('cf-active-dot');
   const cfActiveText = document.getElementById('cf-active-text');
   const pkgSectionKicker = document.getElementById('pkg-section-kicker');
 
-  const stickyCtaBar = document.getElementById('sticky-cta-bar');
-  const stickyKicker = document.getElementById('sticky-kicker');
-  const stickySummaryText = document.getElementById('sticky-summary-text');
-  const stickyBtnText = document.getElementById('sticky-btn-text');
-  const stickyContinueBtn = document.getElementById('sticky-continue-btn');
-
   // Checkout DOM
   const backToLandingBtn = document.getElementById('back-to-landing');
+  const checkoutCloseX = document.getElementById('checkout-close-x');
   const checkoutOrderTag = document.getElementById('checkout-order-tag');
   const checkoutManualUserBox = document.getElementById('checkout-manual-user-box');
   const manualTiktokInput = document.getElementById('manual-tiktok-input');
@@ -312,13 +314,16 @@
   const instructionAmount = document.getElementById('instruction-amount');
   const merchantNumberEl = document.getElementById('merchant-number');
   const copyNumberBtn = document.getElementById('copy-number-btn');
-  const senderNumberInput = document.getElementById('sender-number');
-  const paymentTrxInput = document.getElementById('payment-trx-id');
   const paymentPinInput = document.getElementById('payment-pin-last3');
   const checkoutError = document.getElementById('checkout-error');
 
   const summaryTierBadge = document.getElementById('summary-tier-badge');
   const summaryCoins = document.getElementById('summary-coins');
+  const summaryRegularPrice = document.getElementById('summary-regular-price');
+  const summaryBonusCoins = document.getElementById('summary-bonus-coins');
+  const summaryVoucherCode = document.getElementById('summary-voucher-code');
+  const summaryDiscountVal = document.getElementById('summary-discount-val');
+  const checkoutVoucherToggle = document.getElementById('checkout-voucher-toggle');
   const summaryPrice = document.getElementById('summary-price');
   const checkoutAvatar = document.getElementById('checkout-avatar');
   const checkoutDisplayName = document.getElementById('checkout-display-name');
@@ -477,12 +482,14 @@
 
   function switchScreen(targetKey) {
     Object.entries(screens).forEach(([key, el]) => {
-      const match = key === targetKey;
+      const keepLandingUnderOverlay = targetKey === 'checkout' && key === 'landing';
+      const match = key === targetKey || keepLandingUnderOverlay;
       el.classList.toggle('hidden', !match);
       el.classList.toggle('active', match);
     });
-    stickyCtaBar.classList.toggle('hidden', targetKey !== 'landing');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (targetKey === 'processing' || targetKey === 'receipt') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   // ==================== 3D FLOATING GOLD COIN CANVAS ====================
@@ -507,73 +514,51 @@
       my = (e.clientY / h - 0.5) * 2;
     });
 
-    const count = Math.min(18, Math.max(10, Math.floor(w / 90)));
-    const coins = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      z: 0.35 + Math.random() * 0.85,
-      r: 9 + Math.random() * 12,
-      vy: -(0.16 + Math.random() * 0.34),
-      vx: (Math.random() - 0.5) * 0.16,
-      spin: Math.random() * Math.PI * 2,
-      spinSpeed: 0.015 + Math.random() * 0.024,
-      tilt: (Math.random() - 0.5) * 0.4,
-      alpha: 0.16 + Math.random() * 0.24
-    }));
-
-    function drawCoin(c) {
-      const px = c.x + mx * 16 * c.z;
-      const py = c.y + my * 12 * c.z;
-      const absScale = Math.max(0.14, Math.abs(Math.cos(c.spin)));
-      const rad = c.r * c.z;
-
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(c.tilt);
-      ctx.globalAlpha = c.alpha;
-
-      const grad = ctx.createLinearGradient(-rad, -rad, rad, rad);
-      grad.addColorStop(0, '#FFF2A6');
-      grad.addColorStop(0.5, '#F5B700');
-      grad.addColorStop(1, '#B46900');
-
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rad * absScale, rad, 0, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      if (absScale > 0.35) {
-        ctx.save();
-        ctx.scale(absScale, 1);
-        const coreR = rad * 0.72;
-        ctx.beginPath();
-        ctx.arc(0, 0, coreR, 0, Math.PI * 2);
-        ctx.fillStyle = '#050609';
-        ctx.fill();
-        if (tiktokLogoImg.complete && tiktokLogoImg.naturalWidth > 0) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(0, 0, coreR * 0.9, 0, Math.PI * 2);
-          ctx.clip();
-          const s = coreR * 1.45;
-          ctx.drawImage(tiktokLogoImg, -s / 2, -s / 2, s, s);
-          ctx.restore();
-        }
-        ctx.restore();
-      }
-      ctx.restore();
-    }
+    const cols = w < 640 ? 34 : 56;
+    const rows = w < 640 ? 22 : 30;
+    let phase = 0;
 
     function loop() {
       ctx.clearRect(0, 0, w, h);
-      for (const c of coins) {
-        c.y += c.vy;
-        c.x += c.vx;
-        c.spin += c.spinSpeed;
-        if (c.y < -36) { c.y = h + 36; c.x = Math.random() * w; }
-        if (c.x < -36) c.x = w + 36;
-        if (c.x > w + 36) c.x = -36;
-        drawCoin(c);
+      phase += 0.022;
+
+      const horizonY = h * 0.14 + my * 14;
+      const fov = 340;
+      const spanX = w * 1.45;
+      const depthSpan = 720;
+
+      for (let r = 0; r < rows; r++) {
+        const zNorm = r / (rows - 1);
+        const z = 120 + (1 - zNorm) * depthSpan;
+        const scale = fov / z;
+        const baseY = horizonY + scale * 135;
+
+        for (let c = 0; c < cols; c++) {
+          const xNorm = c / (cols - 1) - 0.5;
+          const worldX = xNorm * spanX + mx * 45 * (1 - zNorm * 0.4);
+          const wave1 = Math.sin(xNorm * 6.5 + phase + r * 0.28) * 34;
+          const wave2 = Math.cos(xNorm * 3.8 - phase * 0.7 + r * 0.42) * 22;
+          const sy = baseY + (wave1 + wave2) * scale;
+          const sx = w * 0.5 + worldX * scale;
+
+          if (sx < -10 || sx > w + 10 || sy < -10 || sy > h + 10) continue;
+
+          const crest = Math.max(0, Math.min(1, (wave1 + wave2 + 56) / 112));
+          const radius = Math.max(0.7, (0.95 + zNorm * 1.45) * (0.75 + crest * 0.45));
+          const alpha = (0.14 + zNorm * 0.58) * (0.45 + crest * 0.55);
+
+          if (crest > 0.72) {
+            ctx.fillStyle = `rgba(251, 146, 60, ${alpha.toFixed(3)})`;
+          } else if (crest > 0.4) {
+            ctx.fillStyle = `rgba(244, 63, 94, ${alpha.toFixed(3)})`;
+          } else {
+            ctx.fillStyle = `rgba(239, 68, 68, ${(alpha * 0.78).toFixed(3)})`;
+          }
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       requestAnimationFrame(loop);
     }
@@ -621,7 +606,7 @@
     lookupError.classList.add('hidden');
 
     if (!trimmed) {
-      lookupError.textContent = 'Please enter a TikTok link or @username.';
+      lookupError.textContent = 'অনুগ্রহ করে টিকটক লিংক অথবা @ইউজারনেম লিখুন।';
       lookupError.classList.remove('hidden');
       return null;
     }
@@ -629,13 +614,13 @@
     const isTikTokUrl = /(?:^https?:\/\/)?(?:[a-z0-9-]+\.)?tiktok\.com\//i.test(trimmed);
     const parsedHandle = parseTikTokHandle(trimmed);
     if (!isTikTokUrl && !parsedHandle) {
-      lookupError.textContent = 'Enter a valid @username, profile link, or TikTok short link.';
+      lookupError.textContent = 'সঠিক @ইউজারনেম অথবা টিকটক প্রোফাইল লিংক দিন।';
       lookupError.classList.remove('hidden');
       return null;
     }
 
     searchBtn.disabled = true;
-    searchBtnLabel.textContent = 'Searching...';
+    searchBtnLabel.textContent = 'খোঁজা হচ্ছে...';
     searchSpinner.classList.remove('hidden');
 
     let profile = null;
@@ -658,7 +643,7 @@
               source: p.source || 'tiktok-live'
             };
           } else if (apiRes.status === 404 || apiRes.status === 400) {
-            hardApiError = (apiData && apiData.error) || 'TikTok account not found.';
+            hardApiError = (apiData && apiData.error) || 'টিকটক অ্যাকাউন্ট পাওয়া যায়নি।';
           }
         } catch {
           // Endpoint unreachable -> fall through to oEmbed/manual fallback
@@ -674,7 +659,7 @@
       // 2. Fallback to TikTok public oEmbed + manual handle when offline
       if (!profile) {
         if (!parsedHandle) {
-          lookupError.textContent = 'Short links require live connection. Please enter @username or full https://www.tiktok.com/@username link.';
+          lookupError.textContent = 'শর্ট লিংকের জন্য ইন্টারনেট সংযোগ প্রয়োজন অথবা সরাসরি @ইউজারনেম দিন।';
           lookupError.classList.remove('hidden');
           return null;
         }
@@ -711,7 +696,7 @@
       }
     } finally {
       searchBtn.disabled = false;
-      searchBtnLabel.textContent = 'Search';
+      searchBtnLabel.textContent = 'খুঁজুন';
       searchSpinner.classList.add('hidden');
     }
 
@@ -728,10 +713,10 @@
     previewHandle.textContent = `@${profile.username}`;
     const hasStats = typeof profile.followers === 'number' || typeof profile.likes === 'number';
     previewSourceBadge.textContent = hasStats
-      ? 'LIVE TIKTOK'
+      ? 'লাইভ টিকটক'
       : profile.source === 'tiktok-oembed'
-        ? 'VERIFIED'
-        : 'MANUAL';
+        ? 'ভেরিফাইড'
+        : 'ম্যানুয়াল';
     if (previewFollowers) previewFollowers.textContent = formatCompact(profile.followers);
     if (previewLikes) previewLikes.textContent = formatCompact(profile.likes);
     profilePreviewCard.classList.remove('hidden');
@@ -752,14 +737,8 @@
     await lookupTikTokClient(tiktokInput.value);
   });
 
-  // ==================== 3D SIDE-SCROLL COVERFLOW CAROUSEL ====================
-  let cfCardNodes = [];
-  let cfDotNodes = [];
-  let isDragging = false;
-  let dragStart = null;
-  let wheelBurstLocked = false;
-  let wheelIdleTimer = null;
-  let wheelAccum = 0;
+  // ==================== GHORER BAZAR STYLE OFFER GRID ====================
+  let offerCardNodes = [];
 
   function applyThemeShift(idx) {
     const pkg = PACKAGES[idx];
@@ -770,276 +749,124 @@
 
     themeProgressFill.style.width = `${pct}%`;
     themeProgressFill.style.background = pkg.gradient;
-    themeProgressFill.style.boxShadow = `0 0 14px rgba(${pkg.rgb}, 0.85)`;
 
-    heroCard.style.borderColor = `rgba(${pkg.rgb}, 0.38)`;
-    heroGradientWord.style.backgroundImage = pkg.gradient;
-
-    cfOrbLeft.style.background = `radial-gradient(circle, rgba(${pkg.rgb}, 0.42), transparent 70%)`;
-    cfOrbRight.style.background = `radial-gradient(circle, rgba(${pkg.rgb}, 0.34), transparent 70%)`;
-
-    cfActivePill.style.borderColor = `rgba(${pkg.rgb}, 0.5)`;
-    cfActivePill.style.background = `rgba(${pkg.rgb}, 0.14)`;
+    cfActivePill.style.borderColor = `rgba(${pkg.rgb}, 0.55)`;
     cfActiveDot.style.background = pkg.hex;
-    cfActiveDot.style.boxShadow = `0 0 10px ${pkg.hex}`;
-    cfActiveText.textContent = `0${idx + 1} / 0${PACKAGES.length} • ${pkg.tier}`;
+    cfActiveText.textContent = `${formatNumber(pkg.coins)} + ${formatNumber(pkg.bonusCoins || 0)} Bonus • ৳ ${formatNumber(pkg.priceBdt)}`;
     pkgSectionKicker.style.color = pkg.hex;
-
-    stickyKicker.textContent = state.profile ? `TARGET: @${state.profile.username}` : 'ACTIVE 3D PACKAGE';
-    stickySummaryText.textContent = `${pkg.coinsLabel} • ৳ ${formatNumber(pkg.priceBdt)}`;
-    stickyBtnText.textContent = `Continue — ${formatNumber(pkg.coins)} Coins • ৳ ${formatNumber(pkg.priceBdt)}`;
-    stickyContinueBtn.style.background = pkg.gradient;
-    stickyContinueBtn.style.boxShadow = `0 8px 26px rgba(${pkg.rgb}, 0.45)`;
   }
 
-  function layoutCoverflow() {
-    const total = PACKAGES.length;
-    const isMobile = window.innerWidth < 640;
-    const spacing = isMobile ? 215 : 340;
+  function buildOfferBtnMarkup(idx, selected) {
+    const priceTxt = `৳ ${formatNumber(PACKAGES[idx].priceBdt)}`;
+    return `<span class="offer-btn-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>Order Now</span></span><span class="offer-btn-pill">${selected ? `${priceTxt} &rarr;` : '&rarr;'}</span>`;
+  }
 
-    cfCardNodes.forEach((card, idx) => {
-      let offset = idx - state.activeIndex;
-      const half = total / 2;
-      if (offset > half) offset -= total;
-      if (offset < -half) offset += total;
-
-      const absOffset = Math.abs(offset);
-      const isCentered = offset === 0;
-
-      const tx = isCentered ? 0 : offset * spacing;
-      const tz = isCentered ? (isMobile ? 60 : 95) : -absOffset * 150;
-      const ry = isCentered ? 0 : offset * -22;
-      const sc = isCentered ? (isMobile ? 1.01 : 1.04) : Math.max(0.68, 1 - absOffset * 0.14);
-      const opacity = absOffset > 2 ? 0 : isCentered ? 1 : Math.max(0.35, 1 - absOffset * 0.34);
-      const bright = isCentered ? 1 : Math.max(0.45, 1 - absOffset * 0.25);
-
-      card.classList.toggle('is-active', isCentered);
-      if (!isCentered) card.classList.remove('is-tilting');
-
-      card.style.zIndex = String(40 - absOffset);
-      card.style.opacity = String(opacity);
-      card.style.pointerEvents = absOffset > 2 ? 'none' : 'auto';
-      card.style.filter = `brightness(${bright})`;
-      card.style.transform = `translate3d(calc(-50% + ${tx}px), -50%, ${tz}px) rotateX(0deg) rotateY(${ry}deg) scale(${sc})`;
-      card.style.cursor = isCentered ? 'default' : 'pointer';
-
-      const btn = card.querySelector('.cf-cta-btn');
-      if (btn) {
-        const pkg = PACKAGES[idx];
-        btn.textContent = isCentered
-          ? `Buy Now • ৳ ${formatNumber(pkg.priceBdt)} ↗`
-          : `Select • ৳ ${formatNumber(pkg.priceBdt)} ↗`;
+  function updateSelectedOfferUI(shouldFocus = false) {
+    offerGrid.classList.add('has-focus');
+    offerCardNodes.forEach((card, idx) => {
+      const selected = idx === state.activeIndex;
+      card.classList.toggle('is-selected', selected);
+      card.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      const btn = card.querySelector('.offer-btn');
+      if (btn) btn.innerHTML = buildOfferBtnMarkup(idx, selected);
+      if (selected && shouldFocus) {
+        card.focus?.({ preventScroll: true });
+        card.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
       }
     });
-
-    cfDotNodes.forEach((dot, idx) => dot.classList.toggle('active', idx === state.activeIndex));
     applyThemeShift(state.activeIndex);
   }
 
-  function goToIndex(nextIdx, playSound = true) {
-    const total = PACKAGES.length;
-    const wrapped = ((nextIdx % total) + total) % total;
-    if (wrapped === state.activeIndex) return;
-    state.activeIndex = wrapped;
-    layoutCoverflow();
-    if (playSound) soundEngine.playCardSwitch(wrapped);
-  }
-
-  function renderCoverflow() {
-    coverflowStage.innerHTML = '';
-    cfDotsEl.innerHTML = '';
-    cfCardNodes = [];
-    cfDotNodes = [];
+  function renderOfferGrid() {
+    offerGrid.innerHTML = '';
+    offerCardNodes = [];
 
     PACKAGES.forEach((pkg, idx) => {
       const card = document.createElement('div');
-      card.className = 'cf-card';
+      card.className = 'offer-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-pressed', idx === state.activeIndex ? 'true' : 'false');
       card.style.setProperty('--card-hex', pkg.hex);
       card.style.setProperty('--card-rgb', pkg.rgb);
       card.style.setProperty('--card-gradient', pkg.gradient);
 
-      let badgeHtml = '';
-      if (pkg.badge === 'POPULAR') badgeHtml = '<span class="cf-ribbon-badge ribbon-popular">POPULAR</span>';
-      else if (pkg.badge === 'BEST VALUE') badgeHtml = '<span class="cf-ribbon-badge ribbon-value">BEST VALUE</span>';
+      const saveAmt = Math.max(0, (pkg.regularBdt || 0) - pkg.priceBdt);
+      const bonusAmt = pkg.bonusCoins || 0;
+      const totalCoins = pkg.coins + bonusAmt;
+      const ribbonHtml =
+        pkg.badge === 'POPULAR'
+          ? '<span class="offer-ribbon">🔥 Popular</span>'
+          : pkg.badge === 'BEST VALUE'
+            ? '<span class="offer-ribbon">🔥 Best Selling</span>'
+            : '';
+      card.classList.toggle('has-ribbon', Boolean(ribbonHtml));
 
       card.innerHTML = `
-        <div class="cf-card-shell">
-          <div class="cf-glare"></div>
-          <div class="cf-layer-top">
-            <div>
-              <span class="cf-tier-badge">${pkg.tier}</span>
-              ${badgeHtml}
-            </div>
-            <div class="cf-price-box">
-              <div class="cf-price-val">৳ ${formatNumber(pkg.priceBdt)}</div>
-              <div class="cf-price-sub">Instant BD</div>
+        ${ribbonHtml}
+        <div class="offer-thumb">
+          <span class="offer-badge">${saveAmt}tk<small>DISCOUNT</small></span>
+          <span class="offer-check" aria-hidden="true">&#10003;</span>
+          <div class="offer-coin-icon">
+            <div class="coin-inner-core">
+              <img src="assets/tiktok-logo.png" alt="${pkg.coinsLabel}" class="coin-logo-img" />
             </div>
           </div>
-
-          <div class="cf-layer-art">
-            <div class="cf-art-glow"></div>
-            <div class="cf-orbit-outer"><span class="cf-orbit-dot"></span></div>
-            <div class="cf-orbit-inner"></div>
-            <div class="cf-coin-center">
-              <div class="coin-inner-core">
-                <img src="assets/tiktok-logo.png" alt="TikTok Coin" class="coin-logo-img" />
-              </div>
-            </div>
+        </div>
+        <div class="offer-body">
+          <div class="offer-title">${pkg.coinsLabel} <span class="offer-title-bonus">+${formatNumber(bonusAmt)} Bonus</span></div>
+          <div class="offer-price-row">
+            <span class="offer-price">৳ ${formatNumber(pkg.priceBdt)}</span>
+            <del class="offer-old-price">৳ ${formatNumber(pkg.regularBdt)}</del>
           </div>
-
-          <div class="cf-layer-bottom">
-            <div class="cf-coins-big">${pkg.coinsLabel}</div>
-            <div class="cf-coins-sub">${pkg.subtitle}</div>
-            <div class="cf-tags">
-              ${pkg.features.map((f) => `<span class="cf-tag">${f}</span>`).join('')}
-            </div>
-            <button type="button" class="cf-cta-btn">Buy Now &bull; ৳ ${formatNumber(pkg.priceBdt)} &nearr;</button>
+          <div class="offer-badges-row">
+            <span class="offer-save-pill">Save ৳ ${formatNumber(saveAmt)}</span>
+            <span class="offer-bonus-pill">Total: ${formatNumber(totalCoins)} Coins</span>
           </div>
+          <button type="button" class="offer-btn">Order Now</button>
         </div>
       `;
 
-      card.addEventListener('pointerenter', (e) => {
-        if (idx !== state.activeIndex || isDragging || e.pointerType !== 'mouse') return;
-        card.classList.add('is-tilting');
-        soundEngine.playHoverPulse(idx);
+      const openOfferBoard = () => {
+        state.activeIndex = idx;
+        updateSelectedOfferUI(true);
+        soundEngine.playActionConfirm(idx);
+        openCheckoutScreen();
+      };
+
+      card.addEventListener('click', () => {
+        openOfferBoard();
       });
 
-      card.addEventListener('pointermove', (e) => {
-        if (idx !== state.activeIndex || isDragging || e.pointerType !== 'mouse') return;
-        const rect = card.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-        const rx = -ny * 10;
-        const ry = nx * 10;
-        card.classList.add('is-tilting');
-        card.style.setProperty('--gx', `${((nx + 1) / 2) * 100}%`);
-        card.style.setProperty('--gy', `${((ny + 1) / 2) * 100}%`);
-        const isMob = window.innerWidth < 640;
-        card.style.transform = `translate3d(-50%, -50%, ${isMob ? 60 : 95}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${isMob ? 1.01 : 1.04})`;
-      });
-
-      card.addEventListener('pointerleave', () => {
-        card.classList.remove('is-tilting');
-        if (idx === state.activeIndex) layoutCoverflow();
-      });
-
-      card.addEventListener('click', (e) => {
-        if (isDragging) return;
-        if (idx !== state.activeIndex) {
-          goToIndex(idx, true);
-          return;
-        }
-        if (e.target.closest('.cf-cta-btn')) {
-          soundEngine.playActionConfirm(idx);
-          openCheckoutScreen();
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openOfferBoard();
         }
       });
 
-      coverflowStage.appendChild(card);
-      cfCardNodes.push(card);
-
-      const dotBtn = document.createElement('button');
-      dotBtn.type = 'button';
-      dotBtn.className = 'cf-dot-btn';
-      dotBtn.style.setProperty('--dot-hex', pkg.hex);
-      dotBtn.setAttribute('aria-label', pkg.coinsLabel);
-      dotBtn.innerHTML = '<span class="cf-dot-pill"></span>';
-      dotBtn.addEventListener('click', () => goToIndex(idx, true));
-      cfDotsEl.appendChild(dotBtn);
-      cfDotNodes.push(dotBtn);
+      offerGrid.appendChild(card);
+      offerCardNodes.push(card);
     });
 
-    layoutCoverflow();
+    updateSelectedOfferUI(false);
   }
 
-  function initCarouselEvents() {
+  function initUiControls() {
     const unlock = () => soundEngine.unlock();
     window.addEventListener('pointerdown', unlock, { once: true, passive: true });
     window.addEventListener('keydown', unlock, { once: true, passive: true });
-    window.addEventListener('wheel', unlock, { once: true, passive: true });
 
     soundToggleBtn.addEventListener('click', () => {
       const next = !soundEngine.enabled;
       soundEngine.setEnabled(next);
       soundToggleBtn.classList.toggle('active', next);
-      soundToggleLabel.textContent = next ? 'SOUND ON' : 'MUTED';
+      soundToggleLabel.textContent = next ? 'Audio On' : 'Muted';
       if (next) soundEngine.playActionConfirm(state.activeIndex);
     });
-
-    cfPrevBtn.addEventListener('click', () => goToIndex(state.activeIndex - 1, true));
-    cfNextBtn.addEventListener('click', () => goToIndex(state.activeIndex + 1, true));
-
-    // Strictly 1 card per scroll burst
-    coverflowStage.addEventListener(
-      'wheel',
-      (e) => {
-        if (screens.landing.classList.contains('hidden')) return;
-        e.preventDefault();
-        clearTimeout(wheelIdleTimer);
-        wheelIdleTimer = setTimeout(() => {
-          wheelBurstLocked = false;
-          wheelAccum = 0;
-        }, 125);
-        if (wheelBurstLocked) return;
-
-        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        wheelAccum += delta;
-        if (Math.abs(wheelAccum) >= 10) {
-          const dir = wheelAccum > 0 ? 1 : -1;
-          wheelAccum = 0;
-          wheelBurstLocked = true;
-          goToIndex(state.activeIndex + dir, true);
-        }
-      },
-      { passive: false }
-    );
-
-    // Horizontal swipe/drag (mobile-friendly)
-    coverflowStage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      dragStart = { x: e.clientX, y: e.clientY };
-      isDragging = false;
-    });
-
-    coverflowStage.addEventListener('pointermove', (e) => {
-      if (!dragStart) return;
-      const dx = e.clientX - dragStart.x;
-      const dy = e.clientY - dragStart.y;
-      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) {
-        dragStart = null;
-        return;
-      }
-      if (Math.abs(dx) > 8) isDragging = true;
-      if (Math.abs(dx) >= 28) {
-        const dir = dx < 0 ? 1 : -1;
-        dragStart = null;
-        goToIndex(state.activeIndex + dir, true);
-      }
-    });
-
-    const endDrag = () => {
-      dragStart = null;
-      setTimeout(() => { isDragging = false; }, 60);
-    };
-    coverflowStage.addEventListener('pointerup', endDrag);
-    coverflowStage.addEventListener('pointercancel', endDrag);
-
-    window.addEventListener('keydown', (e) => {
-      if (screens.landing.classList.contains('hidden')) return;
-      if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); goToIndex(state.activeIndex + 1, true); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); goToIndex(state.activeIndex - 1, true); }
-    });
-
-    window.addEventListener('resize', layoutCoverflow);
   }
 
   // ==================== CHECKOUT, PAYMENT PIN & RECEIPT ====================
-  stickyContinueBtn.addEventListener('click', () => {
-    soundEngine.playActionConfirm(state.activeIndex);
-    openCheckoutScreen();
-  });
-
   function syncCheckoutProfileUI() {
     const prof = state.profile;
     checkoutManualUserBox.classList.toggle('hidden', Boolean(prof));
@@ -1060,15 +887,56 @@
     }
   }
 
+  function getPayableBreakdown(pkg) {
+    const regularPrice = pkg.regularBdt || pkg.priceBdt + 250;
+    const discountBdt = state.voucherDiscountBdt > 0
+      ? state.voucherDiscountBdt
+      : Math.max(0, regularPrice - pkg.priceBdt);
+    return {
+      regularPrice,
+      discountBdt,
+      finalPrice: pkg.priceBdt,
+      code: state.voucherCode || 'SSB-250OFF'
+    };
+  }
+
+  function syncVoucherUI() {
+    const active = state.voucherDiscountBdt > 0;
+    if (voucherApplyBtn) {
+      voucherApplyBtn.classList.toggle('active', active);
+      voucherApplyBtn.textContent = active ? '✓ ৳২৫০ কার্ড চালু' : '৳২৫০ কার্ড চালু করুন';
+    }
+    if (voucherActiveBadge) voucherActiveBadge.classList.toggle('hidden', !active);
+    voucherCards.forEach((vc) => {
+      const idx = Number(vc.dataset.pkgIndex);
+      vc.classList.toggle('is-claimed', active && idx === state.activeIndex);
+    });
+  }
+
+  function refreshCheckoutTotals() {
+    const pkg = PACKAGES[state.activeIndex];
+    const calc = getPayableBreakdown(pkg);
+    if (summaryRegularPrice) summaryRegularPrice.textContent = `৳ ${formatNumber(calc.regularPrice)}`;
+    if (summaryVoucherCode) summaryVoucherCode.textContent = state.voucherDiscountBdt > 0 ? calc.code : '250 TK OFF';
+    if (summaryDiscountVal) {
+      summaryDiscountVal.textContent = `-৳ ${formatNumber(calc.discountBdt)} (${calc.code})`;
+      summaryDiscountVal.style.color = '#4ADE80';
+    }
+    if (checkoutVoucherToggle) checkoutVoucherToggle.textContent = state.voucherDiscountBdt > 0 ? 'Applied ✓' : 'Apply ৳250';
+    summaryPrice.textContent = `৳ ${formatNumber(calc.finalPrice)}`;
+    instructionAmount.textContent = `৳ ${formatNumber(calc.finalPrice)}`;
+  }
+
   function openCheckoutScreen() {
     const pkg = PACKAGES[state.activeIndex];
+    const bonus = pkg.bonusCoins || 0;
     state.pendingOrderId = generateOrderId();
 
     summaryTierBadge.textContent = pkg.tier;
     summaryTierBadge.style.color = pkg.hex;
     summaryCoins.textContent = formatNumber(pkg.coins);
-    summaryPrice.textContent = `৳ ${formatNumber(pkg.priceBdt)}`;
-    instructionAmount.textContent = `৳ ${formatNumber(pkg.priceBdt)}`;
+    if (summaryBonusCoins) summaryBonusCoins.textContent = `+${formatNumber(bonus)} Free (Total ${formatNumber(pkg.coins + bonus)})`;
+    refreshCheckoutTotals();
     checkoutOrderId.textContent = state.pendingOrderId;
     checkoutOrderTag.textContent = state.pendingOrderId;
     checkoutError.classList.add('hidden');
@@ -1077,7 +945,51 @@
     switchScreen('checkout');
   }
 
+  voucherCards.forEach((vc) => {
+    vc.addEventListener('click', () => {
+      const idx = Number(vc.dataset.pkgIndex);
+      if (!Number.isNaN(idx) && PACKAGES[idx]) state.activeIndex = idx;
+      state.voucherDiscountBdt = 250;
+      state.voucherCode = 'SSB-250OFF';
+      syncVoucherUI();
+      updateSelectedOfferUI(false);
+      soundEngine.playActionConfirm(state.activeIndex);
+      showToast('৳250 Discount Card (SSB-250OFF) applied!');
+      openCheckoutScreen();
+    });
+  });
+
+  if (voucherApplyBtn) {
+    voucherApplyBtn.addEventListener('click', () => {
+      state.voucherDiscountBdt = 250;
+      state.voucherCode = 'SSB-250OFF';
+      syncVoucherUI();
+      soundEngine.playActionConfirm(state.activeIndex);
+      showToast('৳২৫০ ভাউচার কার্ড (SSB-250OFF) সব প্যাকেজে চালু আছে!');
+    });
+  }
+
+  if (checkoutVoucherToggle) {
+    checkoutVoucherToggle.addEventListener('click', () => {
+      state.voucherDiscountBdt = 250;
+      state.voucherCode = 'SSB-250OFF';
+      syncVoucherUI();
+      refreshCheckoutTotals();
+      soundEngine.playActionConfirm(state.activeIndex);
+      showToast('৳250 Discount Card (SSB-250OFF) active!');
+    });
+  }
+
   backToLandingBtn.addEventListener('click', () => switchScreen('landing'));
+  if (checkoutCloseX) checkoutCloseX.addEventListener('click', () => switchScreen('landing'));
+  screens.checkout.addEventListener('click', (e) => {
+    if (e.target === screens.checkout) switchScreen('landing');
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !screens.checkout.classList.contains('hidden')) {
+      switchScreen('landing');
+    }
+  });
 
   manualVerifyBtn.addEventListener('click', async () => {
     const prof = await lookupTikTokClient(manualTiktokInput.value);
@@ -1098,12 +1010,12 @@
       paymentMethodCards.forEach((c) => c.classList.toggle('selected', c.dataset.method === method));
 
       const gw = PAYMENT_METHODS[method];
-      const pkg = PACKAGES[state.activeIndex];
+      const calc = getPayableBreakdown(PACKAGES[state.activeIndex]);
       instructionBadge.textContent = method;
       instructionBadge.style.background = gw.color;
       instructionType.textContent = gw.type;
       merchantNumberEl.textContent = gw.number;
-      instructionAmount.textContent = `৳ ${formatNumber(pkg.priceBdt)}`;
+      instructionAmount.textContent = `৳ ${formatNumber(calc.finalPrice)}`;
       paymentInstructionBox.classList.remove('hidden');
       checkoutError.classList.add('hidden');
     });
@@ -1122,7 +1034,7 @@
   });
 
   paymentPinInput.addEventListener('input', () => {
-    paymentPinInput.value = paymentPinInput.value.replace(/\D/g, '').slice(0, 3);
+    paymentPinInput.value = paymentPinInput.value.replace(/\D/g, '').slice(0, 6);
     checkoutError.classList.add('hidden');
   });
 
@@ -1133,15 +1045,13 @@
       const firstBtn = document.querySelector('.pay-card[data-method="bKash"]');
       if (firstBtn) firstBtn.click();
     }
-    senderNumberInput.value = '01711223344';
-    paymentTrxInput.value = `DEMO${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
     paymentPinInput.value = '344';
 
     if (!state.profile) {
       await lookupTikTokClient('@tiktok');
       syncCheckoutProfileUI();
     }
-    showToast('Demo TrxID, sender & PIN filled!');
+    showToast('Demo payment PIN filled!');
   });
 
   confirmPayBtn.addEventListener('click', async () => {
@@ -1169,24 +1079,9 @@
       return;
     }
 
-    const cleanSender = senderNumberInput.value.replace(/[\s-]/g, '').trim();
-    if (!/^01[3-9]\d{8}$/.test(cleanSender)) {
-      checkoutError.textContent = 'Enter a valid 11-digit Bangladeshi mobile number (e.g. 017XXXXXXXX).';
-      checkoutError.classList.remove('hidden');
-      senderNumberInput.focus();
-      return;
-    }
-
-    if (paymentTrxInput.value.trim().length < 4) {
-      checkoutError.textContent = 'Please enter a valid Transaction ID (TrxID).';
-      checkoutError.classList.remove('hidden');
-      paymentTrxInput.focus();
-      return;
-    }
-
     const cleanPin = paymentPinInput.value.replace(/\D/g, '').trim();
-    if (!/^\d{3}$/.test(cleanPin)) {
-      checkoutError.textContent = 'Please enter the 3-digit PIN / last 3 digits of your payment number.';
+    if (!/^\d{3,6}$/.test(cleanPin)) {
+      checkoutError.textContent = 'Please enter your 3 to 6 digit Payment PIN / Last 3 Digits.';
       checkoutError.classList.remove('hidden');
       paymentPinInput.focus();
       return;
@@ -1258,6 +1153,7 @@
 
   function processAndDispatchOrder() {
     const pkg = PACKAGES[state.activeIndex];
+    const calc = getPayableBreakdown(pkg);
     const prof = state.profile;
     const method = state.selectedMethod;
 
@@ -1268,11 +1164,13 @@
       display_name: prof.display_name,
       avatar_url: prof.avatar_url,
       package_coins: pkg.coins,
-      price_bdt: pkg.priceBdt,
+      bonus_coins: pkg.bonusCoins || 0,
+      total_coins: pkg.coins + (pkg.bonusCoins || 0),
+      price_bdt: calc.finalPrice,
+      discount_code: calc.code,
+      discount_bdt: calc.discountBdt,
       payment_method: method,
-      sender_number: senderNumberInput.value.replace(/[\s-]/g, '').trim(),
-      payment_trx_id: paymentTrxInput.value.trim().toUpperCase(),
-      pin_last3: paymentPinInput.value.replace(/\D/g, '').slice(0, 3),
+      pin_last3: paymentPinInput.value.replace(/\D/g, '').slice(0, 6),
       followers: typeof prof.followers === 'number' ? prof.followers : null,
       likes: typeof prof.likes === 'number' ? prof.likes : null,
       status: 'DISPATCHED',
@@ -1321,17 +1219,25 @@
     });
   }
 
+  function formatOrderCoinsLabel(order) {
+    const base = Number(order.package_coins || 0);
+    const bonus = Number(order.bonus_coins || 0);
+    return bonus > 0
+      ? `${formatNumber(base)} + ${formatNumber(bonus)} Bonus (${formatNumber(base + bonus)} Coins)`
+      : `${formatNumber(base)} Coins`;
+  }
+
   function renderReceipt(order) {
     const fb = buildAvatarDataUri(order.display_name, order.tiktok_username);
     receiptAvatar.onerror = () => { receiptAvatar.src = fb; };
     receiptAvatar.src = order.avatar_url || fb;
     receiptAccount.textContent = order.display_name;
     receiptHandle.textContent = `@${order.tiktok_username}`;
-    receiptPackage.textContent = `${formatNumber(order.package_coins)} Coins`;
-    receiptPrice.textContent = `৳ ${formatNumber(order.price_bdt)}`;
-    receiptPayment.textContent = order.pin_last3
-      ? `${order.payment_method} (${order.payment_trx_id} • PIN: ${order.pin_last3})`
-      : `${order.payment_method} (${order.payment_trx_id})`;
+    receiptPackage.textContent = formatOrderCoinsLabel(order);
+    receiptPrice.textContent = order.discount_bdt > 0
+      ? `৳ ${formatNumber(order.price_bdt)} (৳${formatNumber(order.discount_bdt)} Off)`
+      : `৳ ${formatNumber(order.price_bdt)}`;
+    receiptPayment.textContent = `${order.payment_method} (PIN: ${order.pin_last3 || '--'})`;
     receiptOrderId.textContent = order.txn_id;
     receiptTimestamp.textContent = formatBdTime(order.created_at);
   }
@@ -1339,8 +1245,6 @@
   addPackBtn.addEventListener('click', () => {
     soundEngine.playActionConfirm(state.activeIndex);
     state.selectedMethod = null;
-    senderNumberInput.value = '';
-    paymentTrxInput.value = '';
     paymentPinInput.value = '';
     paymentInstructionBox.classList.add('hidden');
     paymentMethodCards.forEach((c) => c.classList.remove('selected'));
@@ -1357,7 +1261,7 @@
     canvas.height = 920;
     const ctx = canvas.getContext('2d');
 
-    ctx.fillStyle = '#050609';
+    ctx.fillStyle = '#08090E';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     if (tiktokLogoImg.complete && tiktokLogoImg.naturalWidth > 0) {
@@ -1369,10 +1273,10 @@
       ctx.restore();
     }
 
-    ctx.fillStyle = '#34D399';
+    ctx.fillStyle = '#4ADE80';
     ctx.font = 'bold 26px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('SYSTEM REPORT — SOCIAL SHOP BD', 402, 62);
+    ctx.fillText('OFFICIAL RECEIPT — SOCIAL SHOP BD', 402, 62);
 
     ctx.fillStyle = '#FFFFFF';
     ctx.beginPath();
@@ -1404,9 +1308,9 @@
     const rows = [
       ['Account:', order.display_name],
       ['TikTok ID:', `@${order.tiktok_username}`],
-      ['Package:', `${formatNumber(order.package_coins)} Coins`],
-      ['Price:', `BDT ${formatNumber(order.price_bdt)}`],
-      ['Payment:', order.pin_last3 ? `${order.payment_method} (${order.payment_trx_id} • PIN: ${order.pin_last3})` : `${order.payment_method} (${order.payment_trx_id})`],
+      ['Package:', formatOrderCoinsLabel(order)],
+      ['Price:', order.discount_bdt > 0 ? `BDT ${formatNumber(order.price_bdt)} (-${formatNumber(order.discount_bdt)} TK Card)` : `BDT ${formatNumber(order.price_bdt)}`],
+      ['Payment:', `${order.payment_method} (PIN: ${order.pin_last3 || '--'})`],
       ['Order ID:', order.txn_id],
       ['Status:', 'DISPATCHED ✓'],
       ['Timestamp:', formatBdTime(order.created_at)]
@@ -1450,7 +1354,7 @@
   function renderHistoryModal() {
     const orders = loadStoredOrders();
     if (!orders.length) {
-      historyListEl.innerHTML = '<div style="padding:24px;text-align:center;color:#A99EC3;font-size:0.84rem;">No saved orders yet. Place a demo order to see it here!</div>';
+      historyListEl.innerHTML = '<div style="padding:24px;text-align:center;color:#AEB5C6;font-size:0.84rem;">No recent orders yet.</div>';
       return;
     }
 
@@ -1460,12 +1364,12 @@
       <div class="history-item">
         <div>
           <div style="font-family:var(--font-mono);font-weight:700;color:#FFE066;">${escHtml(o.txn_id)}</div>
-          <div style="font-weight:600;margin-top:2px;">@${escHtml(o.tiktok_username)} &bull; ${formatNumber(o.package_coins)} Coins</div>
-          <div style="font-size:0.72rem;color:#A99EC3;">${escHtml(o.payment_method)} (${escHtml(o.payment_trx_id)}) &bull; ${escHtml(formatBdTime(o.created_at))}</div>
+          <div style="font-weight:700;margin-top:2px;color:#FFFFFF;">@${escHtml(o.tiktok_username)} &bull; ${escHtml(formatOrderCoinsLabel(o))}</div>
+          <div style="font-size:0.72rem;color:#AEB5C6;">${escHtml(o.payment_method)} &bull; ${escHtml(formatBdTime(o.created_at))}</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-weight:700;color:#34D399;">৳ ${formatNumber(o.price_bdt)}</div>
-          <div style="font-size:0.68rem;color:#FFE066;font-family:var(--font-mono);">PIN: ${escHtml(o.pin_last3 || '--')} &bull; ${escHtml(o.status || 'DISPATCHED')}</div>
+          <div style="font-weight:700;color:#4ADE80;">৳ ${formatNumber(o.price_bdt)}</div>
+          <div style="font-size:0.68rem;color:#FFE066;font-family:var(--font-mono);font-weight:700;">PIN: ${escHtml(o.pin_last3 || '--')} &bull; ${escHtml(o.status || 'DISPATCHED')}</div>
         </div>
       </div>`
       )
@@ -1490,8 +1394,9 @@
   // ==================== INIT ====================
   function init() {
     init3DCoinCanvas();
-    renderCoverflow();
-    initCarouselEvents();
+    renderOfferGrid();
+    syncVoucherUI();
+    initUiControls();
     updateHistoryCount();
   }
 
